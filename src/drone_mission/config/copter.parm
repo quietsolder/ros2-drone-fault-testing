@@ -1,0 +1,10 @@
+# Failsafe configuration under test (ArduCopter 4.7 names)
+# Link: return home if the ground station is silent for 5 s
+FS_GCS_ENABLE 1
+FS_GCS_TIMEOUT 5
+# GPS: land if the position estimate is no longer trusted
+FS_EKF_ACTION 1
+# Battery: return home below 10.5 V for 3 s
+BATT_LOW_VOLT 10.5
+BATT_LOW_TIMER 3
+BATT_FS_LOW_ACT 2

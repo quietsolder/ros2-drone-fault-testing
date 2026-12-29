@@ -1,0 +1,9 @@
+build/
+install/
+log/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+results.xml
+env.sh

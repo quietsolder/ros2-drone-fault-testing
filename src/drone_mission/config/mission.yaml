@@ -1,0 +1,10 @@
+# Metres from the take-off point: x = east, y = north, z = up.
+mission_node:
+  ros__parameters:
+    takeoff_altitude: 5.0
+    acceptance_radius: 0.7
+    link_timeout: 3.0
+    waypoints: [10.0,  0.0, 5.0,
+                10.0, 10.0, 5.0,
+                 0.0, 10.0, 5.0,
+                 0.0,  0.0, 5.0]

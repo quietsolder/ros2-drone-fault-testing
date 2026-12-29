@@ -1,0 +1,38 @@
+name: tests
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --user --break-system-packages pytest
+      - run: PYTHONPATH=src/drone_mission python3 -m pytest src/drone_mission/test
+
+  simulation:
+    needs: unit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/ardupilot
+          key: ardupilot-${{ hashFiles('scripts/setup_ubuntu.sh') }}
+      - run: ./scripts/setup_ubuntu.sh --gazebo
+      - name: Fly the mission and inject the faults
+        run: |
+          source env.sh
+          python -m pytest -v src/drone_fault_tests/test --basetemp=/tmp/flights --junitxml=results.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flight-logs
+          path: |
+            results.xml
+            /tmp/flights/**/*.log
